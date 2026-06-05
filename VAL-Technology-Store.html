@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAL-TECHNOLOGY STORE | Tecnologia Premium em Moçambique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="./style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+</head> 
+<body>
+
+<!-- ====== TOAST CONTAINER ====== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ====== HEADER ====== -->
+<header class="header">
+<div class="logo" onclick="showPage('home')">
+  <img src="./images/LOGOVALTECHNOLOGY.png" alt="Logo">
+</div>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Buscar produtos..." oninput="filterSearch()">
+    <button onclick="filterSearch()">🔍</button>
+  </div>
+  <nav>
+    <button class="nav-btn active" onclick="showPage('home')" data-page="home">🏠 Home</button>
+    <button class="nav-btn" onclick="showPage('produtos')" data-page="produtos">🛍️ Produtos</button>
+    <button class="nav-btn" onclick="showPage('sobre')" data-page="sobre">🏢 Sobre</button>
+    <button class="nav-btn" onclick="showPage('noticias')" data-page="noticias">📰 Notícias</button>
+    <button class="nav-btn" onclick="showPage('contacto')" data-page="contacto">📞 Contacto</button>
+    <button class="nav-btn" onclick="showPage('carrinho')" data-page="carrinho">🛒 Carrinho <span class="badge" id="cartCount">0</span></button>
+    <span id="authNav">
+      <button class="nav-btn btn-login-nav" onclick="showPage('login')">Entrar</button>
+    </span>
+  </nav>
+</header>
+
+<!-- ====== PAGE: HOME ====== -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-orb hero-orb1"></div>
+    <div class="hero-orb hero-orb2"></div>
+    <div class="hero-badge"><div class="dot-live"></div> Online agora — Loja aberta</div>
+    <h1>
+      Tecnologia Premium<br>
+      <span class="grad">em Moçambique</span>
+    </h1>
+    <p>Os melhores dispositivos e serviços tecnológicos, com suporte especializado. Da reparação à criação de websites.</p>
+    <div class="hero-btns">
+      <button class="cta cta-primary" onclick="showPage('produtos')">🛍️ Ver Produtos</button>
+      <button class="cta cta-secondary" onclick="showPage('sobre')">📋 Sobre Nós</button>
+      <a href="https://wa.me/258878352004" target="_blank" class="cta cta-orange">💬 Falar com Especialista</a>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" id="counter1">0</div>
+      <div class="stat-label">Clients satisfeitos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="counter2">0</div>
+      <div class="stat-label">Produtos disponíveis</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="counter3">0</div>
+      <div class="stat-label">Anos de experiência</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="counter4">0</div>
+      <div class="stat-label">Serviços realizados</div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-title">
+      <h2>Nossos Serviços</h2>
+      <p>Soluções tecnológicas completas para você e sua empresa</p>
+      <div class="line-accent"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" onclick="showPage('contacto')">
+        <span class="service-icon">📱</span>
+        <h3>Reparação de Dispositivos</h3>
+        <p>Telemóveis, tablets e mais, com garantia de qualidade</p>
+      </div>
+      <div class="service-card" onclick="showPage('contacto')">
+        <span class="service-icon">💻</span>
+        <h3>Instalação de Softwares</h3>
+        <p>Sistemas operations, drivers, aplicações profissionais</p>
+      </div>
+      <div class="service-card" onclick="showPage('contacto')">
+        <span class="service-icon">🌐</span>
+        <h3>Redes & Internet</h3>
+        <p>Instalação e configuração de redes Wi-Fi e cabeadas</p>
+      </div>
+      <div class="service-card" onclick="showPage('contacto')">
+        <span class="service-icon">📷</span>
+        <h3>Câmeras & GPS</h3>
+        <p>Sistemas de vigilância, sensors e rastreamento</p>
+      </div>
+      <div class="service-card" onclick="showPage('contacto')">
+        <span class="service-icon">🖥️</span>
+        <h3>Reparação de Computadores</h3>
+        <p>Hardware, software, limpeza e manutenção preventiva</p>
+      </div>
+      <div class="service-card" onclick="showPage('contacto')">
+        <span class="service-icon">🌍</span>
+        <h3>Criação de Website</h3>
+        <p>Sites profissionais modernos e responsivos</p>
+      </div>
+      <div class="service-card" onclick="showPage('contacto')">
+        <span class="service-icon">🎨</span>
+        <h3>Design Gráfico</h3>
+        <p>Logos, banners, flyers e identidade visual</p>
+      </div>
+        <div class="service-card" onclick="showPage('contacto')">
+        <span class="service-icon">🎨</span>
+        <h3>Midea </h3>
+        <p>Fotografamos Aniversarios,Fotografamos casamentos</p>
+        <p>Video Clipes</p>
+      </div>
+      <div class="service-card" onclick="showPage('contacto')">
+        <span class="service-icon">🏍️</span>
+        <h3>Estampagem de Motorizadas</h3>
+        <p>Personalização e estampagem de veículos</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destaques de produtos na home -->
+  <section class="section" style="padding-top:0">
+    <div class="section-title">
+      <h2>Produtos em Destaque</h2>
+      <p>Os mais procurados da nossa loja</p>
+      <div class="line-accent"></div>
+    </div>
+    <div class="product-grid" id="featuredProducts"></div>
+    <div style="text-align:center;margin-top:32px">
+      <button class="cta cta-primary" onclick="showPage('produtos')">Ver Todos os Produtos →</button>
+    </div>
+  </section>
+
+  <div class="newsletter-box">
+    <h2>📬 Fique por dentro das novidades</h2>
+    <p>Receba promoções e notícias de tecnologia diretamente no seu email</p>
+    <div class="newsletter-form">
+      <input type="email" id="newsletterEmail" placeholder="seu@email.com">
+      <button class="cta cta-primary" onclick="subscribeNewsletter()">Assinar</button>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ====== PAGE: PRODUTOS ====== -->
+<div class="page" id="page-produtos">
+  
+  <div class="page-hero">
+    <h1>🛍️ Catálogo de Produtos</h1>
+    <p>Tecnologia original, selada e com garantia</p>
+  </div>
+  <div style="padding:0 6% 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <span style="font-size:13px;color:var(--muted)">Filtrar:</span>
+    <button class="chat-quick-btn active-filter" onclick="filterCategory('todos')">Todos</button>
+    <button class="chat-quick-btn" onclick="filterCategory('smartphone')" >📱 Smartphones</button>
+    <button class="chat-quick-btn" onclick="filterCategory('audio')">🎧 Áudio</button>
+    <button class="chat-quick-btn" onclick="filterCategory('computador')">💻 Computadores</button>
+    <button class="chat-quick-btn" onclick="filterCategory('gaming')">🎮 Gaming</button>
+    <button class="chat-quick-btn" onclick="filterCategory('acessorio')">🔌 Acessórios</button>
+    <button class="chat-quick-btn" onclick="filterCategory('relogio')">⌚ Relógios</button>
+    <button class="chat-quick-btn" onclick="filterCategory('eletro')">📺 Eletros</button>
+    <button class="chat-quick-btn" onclick="filterCategory('carro')">🚗 Carro</button>
+  </div>
+  <div class="product-grid" id="allProducts" style="padding:0 6% 60px"></div>
+</div>
+
+<!-- ====== PAGE: CARRINHO ====== -->
+<div class="page" id="page-carrinho">
+  <div class="page-hero">
+    <h1>🛒 Teu Carrinho</h1>
+    <p>Revê os teus produtos antes de finalizar</p>
+  </div>
+  <div class="cart-container">
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<!-- ====== PAGE: CHECKOUT ====== -->
+<div class="page" id="page-checkout">
+  <div class="page-hero">
+    <h1>💳 Finalizar Compra</h1>
+    <p>Preenche os dados e confirma o teu pedido</p>
+  </div>
+  <div class="checkout-grid">
+    <section class="checkout-box">
+      <h2 style="font-family:'Syne',sans-serif;margin-bottom:24px;font-size:20px">Dados de Entrega</h2>
+      <form id="checkoutForm" onsubmit="submitOrder(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome completo</label>
+            <input class="form-input" id="co-nome" placeholder="Valdemar Mugas" required>
+          </div>
+          <div class="form-group">
+            <label>Telemóvel</label>
+            <input class="form-input" id="co-tel" placeholder="+258 87..." required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Morada</label>
+          <input class="form-input" id="co-morada" placeholder="Bairro, Rua, Número" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Cidade</label>
+            <input class="form-input" id="co-cidade" placeholder="Nampula" required>
+          </div>
+          <div class="form-group">
+            <label>Província</label>
+            <input class="form-input" id="co-provincia" placeholder="Nampula" required>
+          </div>
+        </div>
+        <h3 style="font-family:'Syne',sans-serif;margin:24px 0 16px;font-size:18px">Método de Pagamento</h3>
+        <div class="payment-option selected" onclick="selectPayment(this,'mpesa')" id="pay-mpesa">
+          <input type="radio" name="payment" value="mpesa" checked> <span>📱 M-Pesa</span>
+          <span style="color:var(--muted);font-size:12px;margin-left:auto">+258 84 069 2718</span>
+        </div>
+        <div class="payment-option" onclick="selectPayment(this,'emola')" id="pay-emola">
+          <input type="radio" name="payment" value="emola"> <span>💚 E-Mola</span>
+          <span style="color:var(--muted);font-size:12px;margin-left:auto">+258 87 835 2004</span>
+        </div>
+        <div class="payment-option" onclick="selectPayment(this,'transferencia')" id="pay-transf">
+          <input type="radio" name="payment" value="transferencia"> <span>🏦 Transferência Bancária</span>
+          <span style="color:var(--muted);font-size:12px;margin-left:auto">00 01000000048572410657</span>
+        </div>
+        <div class="payment-option" onclick="selectPayment(this,'dinheiro')" id="pay-cash">
+          <input type="radio" name="payment" value="dinheiro"> <span>💵 Pagamento na Entrega</span>
+          <span style="color:var(--muted);font-size:12px;margin-left:auto">Cash</span>
+        </div>
+        <button type="submit" class="cta cta-primary" style="width:100%;margin-top:24px;justify-content:center;font-size:16px;padding:16px">
+          🔒 Confirmar e Pagar
+        </button>
+      </form>
+    </section>
+    <aside class="checkout-box">
+      <h3 style="font-family:'Syne',sans-serif;margin-bottom:20px">Resumo do Pedido</h3>
+      <div id="checkoutSummary"></div>
+      <div class="summary-total">
+        <span>Total</span>
+        <span id="checkoutTotal">0 MT</span>
+      </div>
+      <div style="margin-top:16px;padding:14px;background:rgba(0,229,255,0.05);border-radius:12px;font-size:12px;color:var(--muted)">
+        🔒 Pagamento 100% seguro. Fatura emitida após confirmação.
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ====== PAGE: SOBRE ====== -->
+<div class="page" id="page-sobre">
+  <div class="about-hero">
+    <div style="font-size:64px;margin-bottom:16px"></div>
+    <h1 style="font-family:'Syne',sans-serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;margin-bottom:10px">
+      VAL-Technology Store
+    </h1>
+    <p style="color:var(--muted);font-size:16px;max-width:600px;margin:0 auto;line-height:1.7">
+      Empresa moçambicana orientada à excelência em tecnologia. Atuamos com foco em qualidade, ética e profissionalismo.
+    </p>
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>🏢 Nossa História</h3>
+      <p>A VAL-Technology Store nasceu em Nampula com a missão de democratizar o acesso à tecnologia de qualidade em Moçambique. Há mais de 4 anos, somos referência em equipamentos originais e serviços especializados.</p>
+    </div>
+    <div class="about-card">
+      <h3>🎯 Nossa Missão</h3>
+      <p>Oferecer soluções tecnológicas modernas e acessíveis, com atendimento técnico de excelência, garantindo que cada cliente receba exactamente o que precisa para elevar a sua produtividade e qualidade de vida.</p>
+    </div>
+    <div class="about-card">
+      <h3>✦ Nossos Valores</h3>
+      <ul class="value-list">
+        <li>Produtos originais rigorosamente testados</li>
+        <li>Garantia real e transparente</li>
+        <li>Atendimento técnico e profissional</li>
+        <li>Compromisso com qualidade e reputação</li>
+        <li>Venda online com expansão para loja física</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h3>🌍 Áreas de Atuação</h3>
+      <ul class="value-list">
+        <li>Design Gráfico</li>
+        <li>Instalação de Softwares</li>
+        <li>Gestão de Redes</li>
+        <li>Suporte Técnico</li>
+        <li>Criação de Websites</li>
+        <li>Estampagem de Motorizadas</li>
+      </ul>
+    </div>
+  </div>
+  <section class="section" style="padding-top:0">
+    <div class="section-title">
+      <h2>Depoimentos</h2>
+      <div class="line-accent"></div>
+    <section class="testimonials">
+
+    <div class="testimonials-grid">
+
+        <div class="testimonial-card">
+            <i class="fas fa-star"></i>
+
+            <p>
+                "Serviço excelente! Comprei um iPhone selado e chegou na hora."
+            </p>
+
+            <h4> AGOSTINHO JOLOCHOLO., Nampula</h4>
+        </div>
+
+        <div class="testimonial-card">
+            <i class="fas fa-star"></i>
+
+            <p>
+                "Mandaram reparar o meu laptop e ficou como novo."
+            </p>
+
+            <h4>HOLDEN SILVA.,PEMBA</h4>
+        </div>
+
+        <div class="testimonial-card">
+            <i class="fas fa-star"></i>
+
+            <p>
+                "Criaram o website da minha empresa em menos de uma semana."
+            </p>
+
+            <h4>REINALDO MUTAKIA., Maputo</h4>
+        </div>
+
+        <div class="testimonial-card">
+            <i class="fas fa-star"></i>
+
+            <p>
+                "Atendimento rápido e muito profissional."
+            </p>
+
+            <h4> LUI COGAN., MECUBURI</h4>
+        </div>
+
+        
+        <div class="testimonial-card">
+            <i class="fas fa-star"></i>
+
+            <p>
+                "o PIN é TECHNOLOGIA super recomendo."
+            </p>
+
+            <h4>BIBIANA OMAR., Beira</h4>
+        </div>
+        
+        <div class="testimonial-card">
+            <i class="fas fa-star"></i>
+
+            <p>
+                "Fiquei impressionado com a qualidade do serviço. Superou as minhas expectativas."
+            </p>
+
+            <h4>DERCIO CARLOS., Chimoio</h4>
+        </div>
+
+           
+        <div class="testimonial-card">
+            <i class="fas fa-star"></i>
+
+            <p>
+                "Atendimento impecável e muito rápido. Vou voltar a comprar com certeza."
+            </p>
+
+            <h4> CLEID PEDRITO., MATOLA</h4>
+        </div>
+
+       <div class="testimonial-card">
+            <i class="fas fa-star"></i>
+
+            <p>
+                "Resolveram o meu problema rapidamente e com muita eficiência."
+            </p>
+
+            <h4>YONA CABO VERDE., QUELIMANE</h4>
+        </div>
+
+        <div class="testimonial-card">
+            <i class="fas fa-star"></i>
+
+            <p>
+                "Entrega rápida e atendimento muito profissional. Estou muito satisfeito."
+            </p>
+
+            <h4> ESTEVAO CHABIR., MOMA</h4>
+        </div>
+        <div class="testimonial-card">
+            <i class="fas fa-star"></i>
+
+            <p>
+                "Produtos/serviços de ótima qualidade e atendimento excelente.."
+            </p>
+
+            <h4> MILTON BERNARDO., GAZA</h4>
+        </div>
+
+    </div>
+
+</section>
+  </section>
+</div>
+
+<!-- ====== PAGE: NOTÍCIAS ====== -->
+<div class="page" id="page-noticias">
+  <div class="page-hero">
+    <h1>📰 Notícias & Tecnologia</h1>
+    <p>Fique atualizado com o mundo tech</p>
+  </div>
+  <section class="section" style="padding-top:0">
+    <div class="news-grid" id="newsGrid"></div>
+  </section>
+</div>
+
+<!-- ====== PAGE: CONTACTO ====== -->
+<div class="page" id="page-contacto">
+  <div class="page-hero">
+    <h1>📞 Entre em Contacto</h1>
+    <p>Estamos disponíveis para responder dúvidas, pedidos e suporte técnico</p>
+  </div>
+  <section class="section" style="padding-top:0">
+    <div class="contact-grid" style="max-width:900px;margin:0 auto">
+      <div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:20px;margin-bottom:20px;color:var(--cyan)">Fale Connosco</h3>
+        <div class="contact-info-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Localização</h4>
+            <p>Nampula, Faina, Moçambique</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Telemóvel / WhatsApp</h4>
+            <a href="https://wa.me/258878352004" target="_blank">+258 87 835 2004</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:mugasvaldemar@gmail.com">mugasvaldemar@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon">🕒</div>
+          <div>
+            <h4>Horário</h4>
+            <p>Seg – Sáb | 08:00 – 18:30</p>
+          </div>
+        </div>
+        <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+          <a href="https://wa.me/258878352004" target="_blank" class="whatsapp-btn">
+            💬 Falar no WhatsApp
+          </a>
+          <a href="mailto:mugasvaldemar@gmail.com" class="cta cta-secondary">
+            ✉️ Enviar Email
+          </a>
+        </div>
+      </div>
+      <div class="checkout-box">
+        <h3 style="font-family:'Syne',sans-serif;font-size:18px;margin-bottom:20px">Enviar Mensagem</h3>
+        <form onsubmit="sendContactForm(event)">
+          <div class="form-group">
+            <label>Seu Nome</label>
+            <input class="form-input" id="ct-nome" placeholder="Nome completo" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input class="form-input" type="email" id="ct-email" placeholder="seu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Assunto</label>
+            <input class="form-input" id="ct-assunto" placeholder="Como podemos ajudar?">
+          </div>
+          <div class="form-group">
+            <label>Mensagem</label>
+            <textarea class="form-input" id="ct-msg" rows="4" placeholder="Descreva o seu pedido..." required style="resize:none"></textarea>
+          </div>
+          <button type="submit" class="cta cta-primary" style="width:100%;justify-content:center">
+            📤 Enviar Mensagem
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ====== PAGE: LOGIN / CADASTRO ====== -->
+<div class="page" id="page-login">
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-size:48px"></div>
+        <h2>VAL-TECHNOLOGY</h2>
+        <p>Acede à tua conta para comprar</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Entrar</button>
+        <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Criar Conta</button>
+      </div>
+      <!-- LOGIN FORM -->
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <div class="form-group">
+          <label>Email</label>
+          <input class="form-input" type="email" id="l-email" placeholder="seu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Senha</label>
+          <input class="form-input" type="password" id="l-senha" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="cta cta-primary" style="width:100%;justify-content:center;margin-top:8px">
+          🔓 Entrar na Loja
+        </button>
+      </form>
+      <!-- REGISTER FORM -->
+      <form id="registerForm" style="display:none" onsubmit="doRegister(event)">
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input class="form-input" id="r-nome" placeholder="Valdemar Mugas" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input class="form-input" type="email" id="r-email" placeholder="seu@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Senha (mínimo 6 caracteres)</label>
+          <input class="form-input" type="password" id="r-senha" placeholder="••••••••" minlength="6" required>
+        </div>
+        <div class="form-group">
+          <label>Confirmar Senha</label>
+          <input class="form-input" type="password" id="r-senha2" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="cta cta-primary" style="width:100%;justify-content:center;margin-top:8px">
+          ✅ Criar Conta
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE: PERFIL ====== -->
+<div class="page" id="page-perfil">
+  <div class="profile-container">
+    <div class="profile-card">
+      <div class="profile-avatar" id="profileAvatar">Val-Technology</div>
+      <h2 id="profileName" style="font-family:'Syne',sans-serif;font-size:22px;margin-bottom:4px">Utilizador</h2>
+      <p id="profileEmail" style="color:var(--muted);font-size:14px"></p>
+      <p id="profileRole" style="color:var(--cyan);font-size:12px;font-weight:700;margin-top:6px"></p>
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="cta cta-secondary" onclick="showPage('produtos')" style="padding:10px 20px;font-size:13px">🛍️ Continuar comprando</button>
+        <button class="cta" style="background:rgba(255,23,68,0.1);border:1px solid rgba(255,23,68,0.3);color:var(--danger);padding:10px 20px;font-size:13px" onclick="doLogout()">🚪 Sair</button>
+      </div>
+    </div>
+    <div class="profile-card">
+      <h3 style="font-family:'Syne',sans-serif;font-size:18px;margin-bottom:16px;color:var(--cyan)">📦 Meus Pedidos</h3>
+      <div id="ordersList">
+        <p style="color:var(--muted);font-size:14px">Ainda não realizaste nenhum pedido.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3> VAL-TECHNOLOGY</h3>
+      <p>Empresa moçambicana de tecnologia premium. Produtos originais, serviços profissionais.</p>
+      <div class="social-links" style="margin-top:16px">
+        <a href="https://wa.me/258878352004" target="_blank" class="social-link" title="WhatsApp">💬</a>
+        <a href="mailto:mugasvaldemar@gmail.com" class="social-link" title="Email">✉️</a>
+        <a href="./meu-perfil/index.html" class="social-link" title="Facebook">📘</a>
+        <a href="#" class="social-link" title="Instagram">📸</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <a href="#" onclick="showPage('home')">🏠 Home</a>
+      <a href="#" onclick="showPage('produtos')">🛍️ Produtos</a>
+      <a href="#" onclick="showPage('sobre')">🏢 Sobre</a>
+      <a href="#" onclick="showPage('noticias')">📰 Notícias</a>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <a href="#" onclick="showPage('contacto')">📱 Reparação</a>
+      <a href="#" onclick="showPage('contacto')">💻 Softwares</a>
+      <a href="#" onclick="showPage('contacto')">🌐 Websites</a>
+      <a href="#" onclick="showPage('contacto')">📷 Midea</a> 
+      <a href="#" onclick="showPage('contacto')">🎨 Design</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <a href="https://wa.me/258878352004" target="_blank">📞 +258 87 835 2004</a>
+      <a href="mailto:mugasvaldemar@gmail.com">✉️ mugasvaldemar<br>@gmail.com</a>
+      <a href="#" onclick="showPage('contacto')">📍 Nampula, Faina</a>
+      <p style="font-size:12px;color:var(--muted);margin-top:8px">Seg–Sáb 08:00–18:30</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 VAL-Technology Store. Todos os direitos reservados.</span>
+  </div>
+</footer>
+
+<!-- ====== CHATBOT ====== -->
+<button class="chat-toggle" id="chatToggle" onclick="toggleChat()" title="Falar com o Nhonguista">🤖</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-head">
+    <div class="chat-avatar">🤖</div>
+    <div>
+      <h4>Nhonguista — Especialista VAL</h4>
+      <p>● Online agora</p>
+    </div>
+    <button onclick="toggleChat()" style="margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">
+      <div class="chat-bubble">Olá! Sou o Nhonguista, especialista da VAL-Technology 👋 Como posso ajudar hoje?</div>
+    </div>
+  </div>
+  <div class="chat-quick" id="chatQuick">
+    <button class="chat-quick-btn" onclick="quickChat('Ver produtos disponíveis')">🛍️ Produtos</button>
+    <button class="chat-quick-btn" onclick="quickChat('Qual é o horário de funcionamento?')">🕒 Horário</button>
+    <button class="chat-quick-btn" onclick="quickChat('Como funciona a entrega?')">🚚 Entrega</button>
+    <button class="chat-quick-btn" onclick="quickChat('Falar com humano pelo WhatsApp')">💬 WhatsApp</button>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" placeholder="Escreve aqui..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- ====== MODAL FATURA ====== -->
+<div class="modal-overlay" id="invoiceModal">
+  <div class="modal">
+    <div class="success-animation">
+      <div class="checkmark">✅</div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:22px;margin:10px 0 4px">Compra Efectuada!</h2>
+      <p style="color:var(--muted);font-size:14px">O teu pedido foi registado com sucesso parabens</p>
+    </div>
+    <div class="invoice-header">
+      <div class="invoice-logo"> VAL-TECHNOLOGY STORE</div>
+      <p style="font-size:12px;color:var(--muted)">Nampula, Faina — +258 87 835 2004</p>
+      <p style="font-size:12px;color:var(--muted)" id="invoiceDate"></p>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px">Fatura Nº <span id="invoiceNum"></span></p>
+    <div id="invoiceLines"></div>
+    <div class="invoice-total">
+      <span>Total Pago</span>
+      <span class="val" id="invoiceTotalDisplay"></span>
+    </div>
+
+<video controls width="100%">
+ <source src="${noticia.videoUrl}" type="video/mp4">
+ Seu navegador não suporta videos.
+ </video>
+ 
+    <div id="invoicePayMethod" style="font-size:13px;color:var(--muted);margin-bottom:20px"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="cta cta-primary" onclick="printInvoice()" style="flex:1;justify-content:center">🖨️ Imprimir Fatura</button>
+      <button class="cta cta-secondary" onclick="closeInvoice()" style="flex:1;justify-content:center">✓ Fechar</button>
+    </div>
+  </div>
+</div>
+
+
+<script src="index.js"></script>
+</body>
+</html>

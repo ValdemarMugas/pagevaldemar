@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Áudios — Meu Projeto</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #a97643a2;
+    --bg2: #19d1de;
+    --bg3: #2424ab;
+    --accent: #2a15b1;
+    --accent2: #004bd6ca;
+    --accent3: #4fd8c4;
+    --text: #dfdfe0;
+    --muted: #8884aa;
+    --border: rgb(212, 53, 35);
+    --card: rgba(26,26,36,0.85);
+    --glow: rgba(124,106,247,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Background orbs ── */
+  .orbs {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: 0.18;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .orb1 { width:520px; height:520px; background:#7c6af7; top:-160px; left:-120px; animation-duration:20s; }
+  .orb2 { width:380px; height:380px; background:#4fd8c4; bottom:-100px; right:-80px; animation-duration:14s; animation-delay:-7s; }
+  .orb3 { width:260px; height:260px; background:#f7a76c; top:40%; left:55%; animation-duration:17s; animation-delay:-4s; }
+
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(30px, -40px) scale(1.08); }
+  }
+
+  /* ── Layout ── */
+  .wrapper {
+    position: relative; z-index: 1;
+    max-width: 860px; margin: 0 auto; padding: 0 24px 80px;
+  }
+
+  /* ── Header ── */
+  .page-header {
+    padding: 64px 0 48px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s ease both;
+  }
+  .header-left {}
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent2);
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .eyebrow::before {
+    content: ''; display: inline-block;
+    width: 24px; height: 1.5px; background: var(--accent2);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 6vw, 56px); font-weight: 800;
+    line-height: 1.05; letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff 0%, var(--accent2) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .header-count {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 600; color: var(--muted);
+    padding-bottom: 6px;
+  }
+  .header-count span { color: var(--accent2); font-size: 22px; font-weight: 700; }
+
+  /* ── Filters ── */
+  .filters {
+    display: flex; gap: 8px; margin-bottom: 36px; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .filter-btn {
+    padding: 7px 18px; border-radius: 100px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    border: 1px solid var(--border); background: transparent;
+    color: var(--muted); cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent2); }
+  .filter-btn.active {
+    background: var(--accent); border-color: var(--accent);
+    color: #fff; box-shadow: 0 0 20px var(--glow);
+  }
+
+  /* ── Audio cards ── */
+  .audio-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .audio-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: background 0.25s, border-color 0.25s, transform 0.2s;
+    backdrop-filter: blur(12px);
+    animation: fadeUp 0.5s ease both;
+    position: relative; overflow: hidden;
+  }
+  .audio-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(124,106,247,0.04), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .audio-card:hover { border-color: rgba(124,106,247,0.4); transform: translateY(-1px); }
+  .audio-card:hover::before { opacity: 1; }
+  .audio-card.playing {
+    border-color: var(--accent);
+    background: rgba(124,106,247,0.1);
+    box-shadow: 0 0 32px rgba(124,106,247,0.15);
+  }
+
+  /* ── Play button ── */
+  .play-btn {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--bg3); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.2s ease; position: relative;
+  }
+  .audio-card:hover .play-btn,
+  .audio-card.playing .play-btn {
+    background: var(--accent); border-color: var(--accent);
+    box-shadow: 0 0 20px var(--glow);
+  }
+  .play-icon, .pause-icon { transition: opacity 0.15s; }
+  .pause-icon { display: none; }
+  .audio-card.playing .play-icon { display: none; }
+  .audio-card.playing .pause-icon { display: block; }
+
+  /* ── Track info ── */
+  .track-info { min-width: 0; }
+  .track-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 600; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-bottom: 4px; transition: color 0.2s;
+  }
+  .audio-card.playing .track-title { color: var(--accent2); }
+  .track-meta {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 12px; color: var(--muted);
+  }
+  .tag {
+    padding: 2px 10px; border-radius: 100px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+    border: 1px solid;
+  }
+  .tag-music  { border-color: rgba(124,106,247,0.4); color: var(--accent2); }
+  .tag-voice  { border-color: rgba(79,216,196,0.4);  color: var(--accent3); }
+  .tag-fx     { border-color: rgba(247,167,108,0.4); color: #f7a76c; }
+  .tag-podcast { border-color: rgba(247,108,108,0.4); color: #f76c6c; }
+
+  /* ── Progress area ── */
+  .track-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 90px; }
+  .duration { font-size: 12px; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+  .mini-bars {
+    display: flex; align-items: flex-end; gap: 2.5px; height: 18px;
+  }
+  .mini-bar {
+    width: 3px; border-radius: 2px; background: var(--border);
+    transition: background 0.3s;
+  }
+  .audio-card.playing .mini-bar {
+    background: var(--accent);
+    animation: barPulse 0.8s ease-in-out infinite alternate;
+  }
+  .audio-card.playing .mini-bar:nth-child(2) { animation-delay: 0.12s; }
+  .audio-card.playing .mini-bar:nth-child(3) { animation-delay: 0.24s; }
+  .audio-card.playing .mini-bar:nth-child(4) { animation-delay: 0.06s; }
+  .audio-card.playing .mini-bar:nth-child(5) { animation-delay: 0.18s; }
+
+  @keyframes barPulse {
+    from { transform: scaleY(0.3); }
+    to   { transform: scaleY(1); }
+  }
+
+  /* ── Progress row (expanded when playing) ── */
+  .progress-row {
+    grid-column: 1 / -1;
+    display: none; align-items: center; gap: 12px;
+    padding-top: 12px; border-top: 1px solid var(--border);
+    margin-top: 4px;
+  }
+  .audio-card.playing .progress-row { display: flex; }
+  .progress-track {
+    flex: 1; height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,0.08); position: relative; cursor: pointer;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    width: 0%; transition: width 0.3s linear;
+  }
+  .time-label { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .vol-icon { color: var(--muted); font-size: 14px; cursor: pointer; }
+  .vol-icon:hover { color: var(--accent2); }
+
+  /* ── Equalizer floater ── */
+  .eq-floater {
+    position: fixed; bottom: 32px; right: 32px; z-index: 100;
+    background: rgba(20,20,30,0.95); border: 1px solid var(--border);
+    border-radius: 20px; padding: 16px 20px;
+    backdrop-filter: blur(20px);
+    display: none; align-items: center; gap: 14px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(124,106,247,0.2);
+    animation: slideUp 0.35s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  .eq-floater.visible { display: flex; }
+
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+
+  .eq-now-playing { display: flex; flex-direction: column; gap: 1px; }
+  .eq-label { font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .eq-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600; color: var(--text); max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .eq-bars {
+    display: flex; align-items: flex-end; gap: 3px; height: 28px;
+  }
+  .eq-bar {
+    width: 4px; border-radius: 2px;
+    background: linear-gradient(to top, var(--accent), var(--accent3));
+    animation: eqBounce 0.6s ease-in-out infinite alternate;
+  }
+  .eq-bar:nth-child(1) { animation-duration: 0.50s; animation-delay: 0.00s; }
+  .eq-bar:nth-child(2) { animation-duration: 0.65s; animation-delay: 0.08s; }
+  .eq-bar:nth-child(3) { animation-duration: 0.45s; animation-delay: 0.16s; }
+  .eq-bar:nth-child(4) { animation-duration: 0.70s; animation-delay: 0.05s; }
+  .eq-bar:nth-child(5) { animation-duration: 0.55s; animation-delay: 0.12s; }
+  .eq-bar:nth-child(6) { animation-duration: 0.48s; animation-delay: 0.20s; }
+
+  @keyframes eqBounce {
+    from { height: 4px; }
+    to   { height: 24px; }
+  }
+
+  .eq-close {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--bg3); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--muted); font-size: 13px;
+    transition: all 0.2s;
+  }
+  .eq-close:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ── Empty state ── */
+  .empty-state {
+    text-align: center; padding: 80px 0; color: var(--muted);
+    display: none;
+  }
+  .empty-state.visible { display: block; }
+  .empty-state svg { margin-bottom: 16px; opacity: 0.3; }
+  .empty-state p { font-size: 14px; }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* stagger cards */
+  .audio-card:nth-child(1)  { animation-delay: 0.15s; }
+  .audio-card:nth-child(2)  { animation-delay: 0.22s; }
+  .audio-card:nth-child(3)  { animation-delay: 0.29s; }
+  .audio-card:nth-child(4)  { animation-delay: 0.36s; }
+  .audio-card:nth-child(5)  { animation-delay: 0.43s; }
+  .audio-card:nth-child(6)  { animation-delay: 0.50s; }
+  .audio-card:nth-child(7)  { animation-delay: 0.57s; }
+  .audio-card:nth-child(8)  { animation-delay: 0.64s; }
+  .audio-card:nth-child(9)  { animation-delay: 0.71s; }
+  .audio-card:nth-child(10) { animation-delay: 0.78s; }
+
+  @media (max-width: 600px) {
+    .audio-card { grid-template-columns: 44px 1fr auto; gap: 14px; padding: 16px 16px; }
+    .play-btn { width: 44px; height: 44px; }
+    .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .eq-floater { bottom: 16px; right: 16px; left: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<div class="wrapper">
+
+  <header class="page-header">
+    <div class="header-left">
+      <div class="eyebrow">Meu Projeto</div>
+      <h1>Áudios</h1>
+    </div>
+    <div class="header-count"><span id="total">0</span> faixas</div>
+  </header>
+
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="music">Música</button>
+    <button class="filter-btn" data-filter="voice">Voz</button>
+    <button class="filter-btn" data-filter="fx">Efeitos</button>
+    <button class="filter-btn" data-filter="podcast">Podcast</button>
+  </div>
+
+  <div class="audio-list" id="audioList"></div>
+  <div class="empty-state" id="emptyState">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M9 18V5l12-2v13M9 9l12-2"/>
+      <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+    </svg>
+    <p>Nenhum áudio nesta categoria.</p>
+  </div>
+
+</div>
+
+<!-- Equalizer floater -->
+<div class="eq-floater" id="eqFloater">
+  <div class="eq-bars">
+    <div class="eq-bar" style="height:10px"></div>
+    <div class="eq-bar" style="height:18px"></div>
+    <div class="eq-bar" style="height:8px"></div>
+    <div class="eq-bar" style="height:22px"></div>
+    <div class="eq-bar" style="height:14px"></div>
+    <div class="eq-bar" style="height:6px"></div>
+  </div>
+  <div class="eq-now-playing">
+    <span class="eq-label">Reproduzindo</span>
+    <span class="eq-title" id="eqTitle">—</span>
+  </div>
+  <div class="eq-close" id="eqClose" title="Fechar">✕</div>
+</div>
+
+<script>
+const tracks = [
+  { id:1, title:"Tema Principal",      duration:"3:42", tag:"music",  label:"Música",  src:"" },
+  { id:2, title:"Introdução em Voz",   duration:"1:15", tag:"voice",  label:"Voz",     src:"" },
+  { id:3, title:"Loop Ambiente",       duration:"2:30", tag:"music",  label:"Música",  src:"" },
+  { id:4, title:"Notificação",         duration:"0:03", tag:"fx",     label:"Efeitos", src:"" },
+  { id:5, title:"Episódio 01",         duration:"18:44",tag:"podcast",label:"Podcast", src:"" },
+  { id:6, title:"Clique / UI",         duration:"0:01", tag:"fx",     label:"Efeitos", src:"" },
+  { id:7, title:"Narração de Abertura",duration:"0:52", tag:"voice",  label:"Voz",     src:"" },
+  { id:8, title:"Trilha de Fundo",     duration:"4:10", tag:"music",  label:"Música",  src:"" },
+  { id:9, title:"Transição",           duration:"0:05", tag:"fx",     label:"Efeitos", src:"" },
+  { id:10,title:"Episódio 02",         duration:"22:09",tag:"podcast",label:"Podcast", src:"" },
+];
+
+const tagClass = { music:'tag-music', voice:'tag-voice', fx:'tag-fx', podcast:'tag-podcast' };
+
+let playingId = null;
+let fakeTimer = null;
+let fakeProgress = 0;
+
+const list = document.getElementById('audioList');
+const floater = document.getElementById('eqFloater');
+const eqTitle = document.getElementById('eqTitle');
+const eqClose = document.getElementById('eqClose');
+const emptyState = document.getElementById('emptyState');
+document.getElementById('total').textContent = tracks.length;
+
+function barHeights() {
+  return [8,14,10,18,6,12,16,8,14,10].slice(0,5).map(h => `<div class="mini-bar" style="height:${h}px"></div>`).join('');
+}
+
+function buildCards(filtered) {
+  list.innerHTML = '';
+  if (!filtered.length) { emptyState.classList.add('visible'); return; }
+  emptyState.classList.remove('visible');
+
+  filtered.forEach((t,i) => {
+    const card = document.createElement('div');
+    card.className = 'audio-card';
+    card.dataset.id = t.id;
+    card.style.animationDelay = (0.12 + i * 0.07) + 's';
+    card.innerHTML = `
+      <div class="play-btn" aria-label="Reproduzir ${t.title}">
+        <svg class="play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="pause-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </div>
+      <div class="track-info">
+        <div class="track-title">${t.title}</div>
+        <div class="track-meta">
+          <span class="tag ${tagClass[t.tag]}">${t.label}</span>
+          <span>${t.duration}</span>
+        </div>
+      </div>
+      <div class="track-right">
+        <span class="duration">${t.duration}</span>
+        <div class="mini-bars">${barHeights()}</div>
+      </div>
+      <div class="progress-row">
+        <span class="time-label" data-current="0:00">0:00</span>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <span class="time-label">${t.duration}</span>
+      </div>`;
+    card.addEventListener('click', () => togglePlay(t.id, card, t.title));
+    list.appendChild(card);
+  });
+}
+
+function togglePlay(id, card, title) {
+  const wasPlaying = (playingId === id);
+  stopAll();
+  if (!wasPlaying) startPlay(id, card, title);
+}
+
+function stopAll() {
+  clearInterval(fakeTimer);
+  fakeProgress = 0;
+  document.querySelectorAll('.audio-card.playing').forEach(c => c.classList.remove('playing'));
+  floater.classList.remove('visible');
+  playingId = null;
+}
+
+function startPlay(id, card, title) {
+  playingId = id;
+  card.classList.add('playing');
+  eqTitle.textContent = title;
+  floater.classList.remove('visible');
+  void floater.offsetWidth;
+  floater.classList.add('visible');
+
+  const fill = card.querySelector('.progress-fill');
+  const cur  = card.querySelector('[data-current]');
+  fakeProgress = 0;
+
+  fakeTimer = setInterval(() => {
+    fakeProgress = Math.min(fakeProgress + 0.4, 100);
+    fill.style.width = fakeProgress + '%';
+    const secs = Math.round(fakeProgress * 1.8);
+    cur.textContent = `${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;
+    if (fakeProgress >= 100) stopAll();
+  }, 300);
+}
+
+eqClose.addEventListener('click', stopAll);
+
+// Filter logic
+document.getElementById('filters').addEventListener('click', e => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  stopAll();
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = btn.dataset.filter;
+  buildCards(f === 'all' ? tracks : tracks.filter(t => t.tag === f));
+});
+
+buildCards(tracks);
+</script>
+</body>
+</html>
